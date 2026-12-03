@@ -237,7 +237,7 @@
   preferences.add('(prefers-reduced-motion: no-preference)', () => {
     if (!arrived && (!location.hash || location.hash === '#overview') && scrollY < 2) {
       gsap.from('.imprint, .signature', {
-        y: 8, opacity: .78, duration: motion.print / 1000, stagger: .06,
+        y: index => index === 0 ? -8 : 8, opacity: .78, duration: motion.print / 1000, stagger: .06,
         ease: 'power2.out', clearProps: 'transform,opacity'
       });
       arrived = true;
@@ -263,7 +263,7 @@
     };
     const exit = gsap.timeline({scrollTrigger: bounds, defaults: {ease: 'none'}});
     exit.to('.cover-frame img', {scale: 1.15}, 0)
-        .to('.masthead', {y: () => -Math.min(68, innerHeight * .08)}, 0);
+        .to('.cover-lettering', {y: () => -Math.min(68, innerHeight * .08)}, 0);
   });
   document.fonts?.ready.then(refreshLayout);
 })();

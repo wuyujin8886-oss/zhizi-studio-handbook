@@ -126,6 +126,7 @@ details[open] > summary .open-label { display: inline; }
 }
 .poster { width: min(100%, 64vh, 33rem); width: min(100%, 64svh, 33rem); container-type: inline-size; }
 .imprint { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; color: var(--blue); }
+.cover-lettering { position: relative; z-index: 1; }
 .imprint h1 { font: 400 clamp(1.15rem, 5.2cqw, 1.5rem)/1.35 var(--serif); letter-spacing: .07em; }
 .imprint > span { font-size: .78rem; font-weight: 450; letter-spacing: .06em; }
 .masthead { position: relative; z-index: 1; margin-top: .65rem; height: clamp(4.2rem, 22vw, 8rem); height: 24cqw; color: var(--blue); }
@@ -278,7 +279,7 @@ figcaption { color: var(--soft-ink); font-size: .75rem; line-height: 1.55; lette
 }
 @media (prefers-reduced-motion: reduce) {
   .reading-progress { display: none; }
-  .imprint, .signature, .masthead, .cover-frame img, .plate-frame img, .folio {
+  .imprint, .signature, .cover-lettering, .cover-frame img, .plate-frame img, .folio {
     transform: none !important;
     opacity: 1 !important;
   }
