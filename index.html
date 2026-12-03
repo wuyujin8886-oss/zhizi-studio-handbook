@@ -10,7 +10,11 @@
   <meta property="og:title" content="质子引力 · 合作手册">
   <meta property="og:description" content="纯设计、设计＋施工、全案，三种合作方式的服务范围与分工。">
   <title>合作手册 · 质子引力</title>
-  <link rel="stylesheet" href="视觉素材/合作手册.css">
+  <link rel="canonical" href="https://wuyujin8886-oss.github.io/zhizi-studio-handbook/">
+  <link rel="stylesheet" href="视觉素材/合作手册.css?v=motion-1">
+  <script defer src="视觉素材/vendor/gsap-3.13.0/gsap.min.js"></script>
+  <script defer src="视觉素材/vendor/gsap-3.13.0/ScrollTrigger.min.js"></script>
+  <script defer src="视觉素材/画册交互.js?v=1"></script>
 </head>
 <body>
   <svg class="print-inks" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -27,8 +31,8 @@
   <header class="book-nav" aria-label="手册导航">
     <span class="running-title" aria-hidden="true">合作手册</span>
     <details class="contents" id="contents">
-      <summary><span class="menu-lines" aria-hidden="true"></span><span class="closed-label">目录</span><span class="open-label">收起目录</span></summary>
-      <nav aria-label="画册目录">
+      <summary aria-controls="handbook-menu"><span class="menu-lines" aria-hidden="true"></span><span class="closed-label">目录</span><span class="open-label">收起目录</span></summary>
+      <nav id="handbook-menu" aria-label="画册目录">
         <a href="#overview">封面</a>
         <a href="#design" class="contents-service"><span>纯设计</span><small>您另行安排施工</small></a>
         <a href="#design-build" class="contents-service"><span>设计＋施工</span><small>设计和施工一起委托</small></a>
@@ -36,6 +40,7 @@
         <a href="#contact">继续沟通</a>
       </nav>
     </details>
+    <span class="reading-progress" aria-hidden="true"></span>
   </header>
   <main class="book">
     <header class="cover" aria-labelledby="studio-name">
@@ -46,7 +51,7 @@
         </div>
         <div class="masthead" aria-hidden="true" lang="zh-Latn"><span>ZHIZI YINLI</span></div>
         <figure class="cover-print">
-          <img src="视觉素材/旋梯封面.webp" width="1080" height="1350" fetchpriority="high" alt="黑白旋梯空间示意，细钢扶手沿着曲面墙转入楼上">
+          <div class="cover-frame"><img src="视觉素材/旋梯封面.webp" width="1080" height="1350" fetchpriority="high" alt="黑白旋梯空间示意，细钢扶手沿着曲面墙转入楼上"></div>
           <figcaption>旋梯空间 · AI 示意</figcaption>
         </figure>
         <div class="signature">
@@ -75,18 +80,25 @@
             </div>
           </div>
           <figure class="plate">
-            <img src="视觉素材/设计模型.webp" width="1024" height="1536" fetchpriority="low" decoding="async" alt="从木桌上方看庭院住宅模型里的空间和动线">
+            <div class="plate-frame"><img src="视觉素材/设计模型.webp" width="1024" height="1536" fetchpriority="low" decoding="async" alt="从木桌上方看庭院住宅模型里的空间和动线"></div>
             <figcaption>设计模型 · AI 示意</figcaption>
           </figure>
           <details class="service-details">
-            <summary>
+            <summary aria-controls="fees-design">
               <span class="closed-label">查看分工与费用</span><span class="open-label">收起分工与费用</span>
               <span class="toggle-icon" aria-hidden="true"></span>
             </summary>
-            <div class="details-inner">
-              <h3>签约与收款</h3><p>您与质子引力签设计合同，设计款统一付给工作室。</p>
-              <h3>费用说明</h3><p>设计费对应哪些空间和成果，可以逐项核对。若由您的施工队进场，再确认交底和到场配合怎样安排。</p>
-              <p class="example">已有施工队？可以把户型图和开工前需要的图纸发来，我们一起核对这次的委托范围。</p>
+            <div class="details-panel" id="fees-design">
+              <div class="details-inner">
+                <h3>签约与收款</h3><p>您与质子引力签设计合同，设计款统一付给工作室。</p>
+                <h3>费用说明</h3><p>设计费对应哪些空间和成果，可以逐项核对。若由您的施工队进场，再确认交底和到场配合怎样安排。</p>
+                <p class="example">已有施工队？可以把户型图和开工前需要的图纸发来，我们一起核对这次的委托范围。</p>
+              </div>
+              <div class="share-chapter" hidden>
+                <button type="button" class="copy-link">复制本章链接</button>
+                <span class="copy-status" role="status" aria-live="polite"></span>
+                <input class="manual-link" aria-label="本章链接" type="text" readonly hidden>
+              </div>
             </div>
           </details>
         </section>
@@ -107,18 +119,25 @@
             </div>
           </div>
           <figure class="plate">
-            <img src="视觉素材/现场构造.webp" width="1024" height="1536" fetchpriority="low" decoding="async" alt="侧光下的现场木构和矿物墙面">
+            <div class="plate-frame"><img src="视觉素材/现场构造.webp" width="1024" height="1536" fetchpriority="low" decoding="async" alt="侧光下的现场木构和矿物墙面"></div>
             <figcaption>现场构造 · AI 示意</figcaption>
           </figure>
           <details class="service-details">
-            <summary>
+            <summary aria-controls="fees-design-build">
               <span class="closed-label">查看分工与费用</span><span class="open-label">收起分工与费用</span>
               <span class="toggle-icon" aria-hidden="true"></span>
             </summary>
-            <div class="details-inner">
-              <h3>签约与收款</h3><p>设计合同、施工合同都由您与质子引力签，合作款项统一付给工作室。</p>
-              <h3>费用说明</h3><p>设计部分对照交付成果，施工部分对照工程报价。每项工程再看人工、材料的范围，以及对应的验收和付款条件。</p>
-              <p class="example">地板已经买好了？可以接着确认谁安排安装、安装费是否已列入施工报价。</p>
+            <div class="details-panel" id="fees-design-build">
+              <div class="details-inner">
+                <h3>签约与收款</h3><p>设计及施工合同都与质子引力签，合作款统一付给工作室。</p>
+                <h3>费用说明</h3><p>设计部分对照交付成果，施工部分对照工程报价。每项工程再看人工、材料的范围，以及对应的验收和付款条件。</p>
+                <p class="example">地板已经买好了？可以接着确认谁安排安装、安装费是否已列入施工报价。</p>
+              </div>
+              <div class="share-chapter" hidden>
+                <button type="button" class="copy-link">复制本章链接</button>
+                <span class="copy-status" role="status" aria-live="polite"></span>
+                <input class="manual-link" aria-label="本章链接" type="text" readonly hidden>
+              </div>
             </div>
           </details>
         </section>
@@ -139,18 +158,25 @@
             </div>
           </div>
           <figure class="plate">
-            <img src="视觉素材/软装一角.webp" width="1024" height="1536" fetchpriority="low" decoding="async" alt="阅读角里的单椅、纸灯和窗帘">
+            <div class="plate-frame"><img src="视觉素材/软装一角.webp" width="1024" height="1536" fetchpriority="low" decoding="async" alt="阅读角里的单椅、纸灯和窗帘"></div>
             <figcaption>软装一角 · AI 示意</figcaption>
           </figure>
           <details class="service-details">
-            <summary>
+            <summary aria-controls="fees-full-service">
               <span class="closed-label">查看分工与费用</span><span class="open-label">收起分工与费用</span>
               <span class="toggle-icon" aria-hidden="true"></span>
             </summary>
-            <div class="details-inner">
-              <h3>签约与收款</h3><p>设计合同、施工合同都由您与质子引力签，合作款项统一付给工作室。</p>
-              <h3>费用说明</h3><p>商品、安装和相关服务是否已含在报价内，需要逐项核对。具体分工和费用按本项目的约定确认。</p>
-              <p class="example">以定制柜为例，先确认谁复尺、谁下单、谁跟进安装，再核对报价里是否包含柜体和安装费。</p>
+            <div class="details-panel" id="fees-full-service">
+              <div class="details-inner">
+                <h3>签约与收款</h3><p>设计及施工合同都与质子引力签，合作款统一付给工作室。</p>
+                <h3>费用说明</h3><p>商品、安装和相关服务是否已含在报价内，需要逐项核对。具体分工和费用按本项目的约定确认。</p>
+                <p class="example">以定制柜为例，先确认谁复尺、谁下单、谁跟进安装，再核对报价里是否包含柜体和安装费。</p>
+              </div>
+              <div class="share-chapter" hidden>
+                <button type="button" class="copy-link">复制本章链接</button>
+                <span class="copy-status" role="status" aria-live="polite"></span>
+                <input class="manual-link" aria-label="本章链接" type="text" readonly hidden>
+              </div>
             </div>
           </details>
         </section>
@@ -173,82 +199,5 @@
       </footer>
     </div>
   </main>
-  <script>
-    (() => {
-      const contents = document.getElementById('contents');
-      const menuButton = contents.querySelector('summary');
-      const links = [...contents.querySelectorAll('a')];
-      const runningTitle = document.querySelector('.running-title');
-      const anchor = document.getElementById('overview');
-      const coverName = document.getElementById('studio-name');
-
-      function setCurrent(id) {
-        runningTitle.textContent = document.getElementById(id)?.querySelector('h2')?.textContent || '合作手册';
-        for (const link of links) {
-          if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        }
-      }
-
-      for (const link of links) {
-        link.addEventListener('click', () => {
-          contents.open = false;
-          const target = document.getElementById(link.hash.slice(1));
-          const heading = target.querySelector('h2') || coverName;
-          heading.setAttribute('tabindex', '-1');
-          heading.focus({preventScroll: true});
-          setCurrent(target.id);
-        });
-      }
-      document.addEventListener('click', event => {
-        if (contents.open && !contents.contains(event.target)) contents.open = false;
-      });
-      document.addEventListener('keydown', event => {
-        if (contents.open && event.key === 'Escape') {
-          contents.open = false;
-          menuButton.focus();
-        }
-      });
-      contents.addEventListener('focusout', event => {
-        if (event.relatedTarget && !contents.contains(event.relatedTarget)) contents.open = false;
-      });
-
-      for (const disclosure of document.querySelectorAll('.service-details')) {
-        disclosure.addEventListener('toggle', () => {
-          if (!disclosure.open || !matchMedia('(max-width: 960px)').matches) return;
-          const height = document.documentElement.clientHeight;
-          const available = height - disclosure.getBoundingClientRect().top;
-          if (available < Math.min(disclosure.offsetHeight, height * .55)) {
-            disclosure.scrollIntoView({
-              block: 'start',
-              behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-            });
-          }
-        });
-      }
-
-      function followHash() {
-        const selected = links.find(link => link.hash === location.hash);
-        setCurrent(selected ? selected.hash.slice(1) : 'overview');
-      }
-      followHash();
-      // The desktop cover and first chapter share a viewport, so a link can change
-      // the active chapter without triggering an intersection or a scroll.
-      window.addEventListener('hashchange', followHash);
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(entries => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            const atCover = window.scrollY < 2 && (!location.hash || location.hash === '#overview');
-            setCurrent(atCover ? 'overview' : entry.target.id);
-          }
-        }, {rootMargin: '-18% 0px -66% 0px'});
-        document.querySelectorAll('[data-stop]').forEach(section => observer.observe(section));
-        new IntersectionObserver(entries => {
-          if (entries[0].isIntersecting && location.hash !== '#design') setCurrent('overview');
-        }).observe(anchor);
-      }
-    })();
-  </script>
 </body>
 </html>
