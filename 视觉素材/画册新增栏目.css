@@ -1,0 +1,107 @@
+.feature-chapter {
+  scroll-margin-top: calc(var(--bar) + .45rem);
+  padding-block: clamp(2.85rem, 7.5vh, 6rem);
+  border-top: 1px solid var(--rule);
+}
+.feature-chapter:first-child { border-top: 0; }
+.feature-heading { margin-bottom: clamp(1.6rem, 4vh, 2.75rem); }
+.feature-heading h2 { color: var(--blue); font: 400 clamp(1.95rem, 4.35vw, 3.12rem)/1.22 var(--serif); letter-spacing: .015em; }
+.feature-heading .hand { width: fit-content; font-size: clamp(2.3rem, 5.65vw, 3.25rem); margin-top: .52rem; line-height: 1.05; transform: rotate(-3deg); transform-origin: left center; }
+.feature-heading > p { color: var(--soft-ink); margin-top: .85rem; max-width: 40rem; text-wrap: pretty; }
+.feature-chapter :is(dl, dd, ol) { margin: 0; }
+.feature-chapter h3 { text-wrap: pretty; }
+.team-photo, .case-cover { margin-bottom: 1.2rem; }
+.team-photo img, .case-cover img { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 8/5; }
+.feature-chapter figcaption { margin-top: .35rem; text-align: right; }
+.team-roles > div { border-top: 1px solid var(--light-rule); display: grid; grid-template-columns: minmax(7rem, .71fr) minmax(0, 1.35fr); gap: .55rem 1rem; padding: .95rem 0; }
+.team-roles dt { color: var(--blue); font: 400 1.35rem/1.4 var(--serif); }
+.team-roles dd { font-size: .95rem; line-height: 1.75; }
+.member-roster { margin-top: 1.65rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem .9rem; }
+.member { border-top: 1px solid var(--rule); padding-top: .75rem; }
+.member img { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 4/5; margin-bottom: .55rem; }
+.member h3, .case-title h3 { color: var(--blue); font: 400 clamp(1.2rem, 2.8vw, 1.65rem)/1.32 var(--serif); }
+.member-role { color: var(--soft-ink); font-size: .86rem; margin-top: .18rem; }
+.member-role + p { font-size: .89rem; line-height: 1.65; margin-top: .35rem; }
+
+.phase-list, .project-milestones { list-style: none; padding-left: 0; }
+.phase, .project-milestones li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .9rem; position: relative; }
+.phase:not(:last-child)::after, .project-milestones li:not(:last-child)::after {
+  position: absolute;
+  content: "";
+  left: calc(1rem - .5px);
+  top: 2rem;
+  bottom: 0;
+  width: 1px;
+  background: var(--light-rule);
+}
+.phase-number, .milestone-index {
+  display: grid;
+  place-items: center;
+  height: 2rem;
+  width: 2rem;
+  color: var(--blue);
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  font: 300 1.5rem/1 var(--roman);
+  font-variant-numeric: lining-nums;
+}
+.phase-copy { border-top: 1px solid var(--light-rule); padding: .67rem 0 1.27rem; }
+.phase-title { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .2rem .8rem; }
+.phase-title h3 { color: var(--ink); font: 400 clamp(1.2rem, 2.8vw, 1.65rem)/1.37 var(--serif); }
+.phase-duration { color: var(--blue); font-size: .825rem; }
+.phase-copy > p { color: var(--soft-ink); font-size: .94rem; margin-top: .35rem; }
+.phase-copy .phase-details { margin-top: .58rem; }
+.phase-details > div { display: grid; grid-template-columns: minmax(4.5rem, .42fr) minmax(0, 1.5fr); gap: .15rem .7rem; margin-top: .25rem; font-size: .9rem; }
+.phase-details dt { color: var(--blue); font-weight: 500; }
+
+.case-list { display: grid; gap: 1.75rem; }
+.case-item + .case-item { border-top: 1px solid var(--light-rule); padding-top: 1.45rem; }
+.case-cover img { aspect-ratio: 1200/865; }
+.case-title { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .3rem .7rem; margin: .45rem 0 .55rem; }
+.case-title p { color: var(--soft-ink); font-size: .82rem; }
+.case-summary { font-size: .95rem; }
+.case-gallery { margin-top: .75rem; }
+.case-gallery[open] > summary .toggle-icon::after { transform: rotate(0); }
+.case-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .7rem; padding-top: .8rem; }
+.case-gallery-grid img { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 4/3; }
+.case-gallery-grid figure:only-child { grid-column: 1/-1; }
+
+.mode-overview {
+  display: grid;
+  grid-template-columns: minmax(6.6rem, .74fr) minmax(0, 1.6fr);
+  gap: .6rem clamp(.65rem, 3vw, 1.7rem);
+  border-top: 1px solid var(--rule);
+  padding: 1.06rem 0 1.18rem;
+}
+.mode-overview:last-child { border-bottom: 1px solid var(--light-rule); }
+.mode-overview-header h3 { font: 400 clamp(1.28rem, 2.95vw, 1.8rem)/1.35 var(--serif); color: var(--blue); }
+.mode-overview-header a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--blue); font-size: .85rem; text-decoration: underline; text-underline-offset: .24em; }
+.mode-scope > div { display: grid; gap: .05rem .6rem; grid-template-columns: minmax(4.55rem, .63fr) minmax(0, 1.65fr); font-size: .9rem; }
+.mode-scope > div + div { margin-top: .35rem; }
+.mode-scope dt { font-weight: 520; }
+.mode-scope dd { color: var(--soft-ink); }
+
+.build-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-bottom: 1.8rem; }
+.build-terms article, .build-scope { border-top: 1px solid var(--rule); padding-top: .74rem; }
+.build-terms h3, .build-scope h3 { font: 400 clamp(1.18rem, 2.65vw, 1.55rem)/1.4 var(--serif); color: var(--blue); }
+.build-terms p, .build-scope p { color: var(--soft-ink); font-size: .94rem; margin-top: .45rem; }
+.build-scope { margin-bottom: 1.6rem; }
+.project-milestones li > div { padding: .3rem 0 1.09rem; }
+.project-milestones h3 { font-size: 1rem; font-weight: 550; }
+.project-milestones p { font-size: .92rem; color: var(--soft-ink); }
+.project-milestones .milestone-payment { margin-top: .25rem; color: var(--blue); }
+
+@media (max-width: 550px) {
+  .mode-overview { grid-template-columns: 1fr; gap: .1rem; }
+  .mode-overview-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 .7rem; }
+  .build-terms { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 359px) {
+  .phase-details > div { grid-template-columns: 1fr; }
+  .team-roles > div { grid-template-columns: 1fr; gap: .26rem; }
+  .member-roster, .case-gallery-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .feature-chapter { padding: 1rem 0; }
+  .phase, .team-roles > div, .case-item, .mode-overview, .build-terms article { break-inside: avoid; }
+}

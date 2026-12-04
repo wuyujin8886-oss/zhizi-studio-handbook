@@ -6,6 +6,7 @@
   const menuButton = menu.querySelector('summary');
   const menuLinks = [...menu.querySelectorAll('a[href^="#"]')];
   const sections = [...document.querySelectorAll('[data-stop]')];
+  const firstChapter = '#' + sections[0]?.id;
   const stops = new Map(menuLinks.map(link => [link.hash, document.getElementById(link.hash.slice(1))]));
   const runningTitle = document.querySelector('.running-title');
   const homeTitle = runningTitle.textContent;
@@ -39,7 +40,7 @@
   function markReadingPosition() {
     if (jumpTarget) return;
     if (window.scrollY < 2) {
-      mark(!singleColumn.matches && location.hash === '#design' ? '#design' : '#overview');
+      mark(!singleColumn.matches && location.hash === firstChapter ? firstChapter : '#overview');
       return;
     }
     if (window.scrollY + innerHeight >= root.scrollHeight - 2) {

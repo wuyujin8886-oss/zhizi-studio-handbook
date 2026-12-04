@@ -9,5 +9,8 @@
   "example": "已有施工队？可以把户型图和开工前需要的图纸发来，我们一起核对这次的委托范围。",
   "image": "/media/design-model.webp",
   "alt": "从木桌上方看庭院住宅模型里的空间和动线",
-  "caption": "设计模型 · AI 示意"
+  "caption": "设计模型 · AI 示意",
+  "design_scope": "空间设计及约定的设计成果。",
+  "build_scope": "施工由您另行安排。",
+  "furnishing_scope": "软装、定制相关交付以设计委托清单为准。"
 }

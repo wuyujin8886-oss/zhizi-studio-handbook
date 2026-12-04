@@ -1,0 +1,30 @@
+{% assign process = include.process %}
+<section class="feature-chapter process-chapter" id="process" aria-labelledby="process-title" data-stop>
+  {% include handbook-section-heading.html id="process" title=process.title english="The process" intro=process.intro %}
+  <ol class="phase-list" role="list">
+    {% for phase in process.stages %}
+    <li class="phase">
+      <span class="phase-number" aria-hidden="true">{{ forloop.index }}</span>
+      <div class="phase-copy">
+        <header class="phase-title">
+          <h3>{{ phase.name | escape }}</h3>
+          {% if phase.duration and phase.duration != '' %}
+          <span class="phase-duration">{{ phase.duration | escape }}</span>
+          {% endif %}
+        </header>
+        <p>{{ phase.description | escape | newline_to_br }}</p>
+        {% if phase.deliverable and phase.deliverable != '' or phase.payment and phase.payment != '' %}
+        <dl class="phase-details">
+          {% if phase.deliverable and phase.deliverable != '' %}
+          <div><dt>交付物</dt><dd>{{ phase.deliverable | escape | newline_to_br }}</dd></div>
+          {% endif %}
+          {% if phase.payment and phase.payment != '' %}
+          <div><dt>费用与节点</dt><dd>{{ phase.payment | escape | newline_to_br }}</dd></div>
+          {% endif %}
+        </dl>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

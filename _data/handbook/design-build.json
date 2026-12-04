@@ -9,5 +9,8 @@
   "example": "地板已经买好了？可以接着确认谁安排安装、安装费是否已列入施工报价。",
   "image": "/media/construction.webp",
   "alt": "侧光下的现场木构和矿物墙面",
-  "caption": "现场构造 · AI 示意"
+  "caption": "现场构造 · AI 示意",
+  "design_scope": "空间设计与施工一起委托。",
+  "build_scope": "由工作室承接。工程和材料范围以施工报价为准。",
+  "furnishing_scope": "主材选购、定制及软装的分工逐项确认。"
 }

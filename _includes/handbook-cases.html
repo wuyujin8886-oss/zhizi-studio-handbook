@@ -1,0 +1,41 @@
+<section class="feature-chapter cases-chapter" id="cases" aria-labelledby="cases-title" data-stop>
+  {% include handbook-section-heading.html id="cases" title=include.config.title english="Selected works" intro=include.config.intro %}
+  <div class="case-list">
+    {% for project in include.items %}
+      {% capture cover_photo %}{% include media-path.html value=project.image %}{% endcapture %}
+      <article class="case-item">
+        {% if cover_photo != '' %}
+        <figure class="case-cover">
+          <img src="{{ cover_photo }}" width="1200" height="865" loading="lazy" decoding="async" alt="{{ project.alt | default: project.title | escape }}">
+          {% if project.caption and project.caption != '' %}<figcaption>{{ project.caption | escape }}</figcaption>{% endif %}
+        </figure>
+        {% endif %}
+        <header class="case-title">
+          <h3>{{ project.title | escape }}</h3>
+          {% if project.meta and project.meta != '' %}<p>{{ project.meta | escape }}</p>{% endif %}
+        </header>
+        {% if project.summary and project.summary != '' %}
+        <p class="case-summary">{{ project.summary | escape | newline_to_br }}</p>
+        {% endif %}
+        {% capture galleries %}
+          {% for slide in project.gallery %}
+            {% capture photo %}{% include media-path.html value=slide.image %}{% endcapture %}
+            {% if photo != '' %}
+            <figure>
+              <img src="{{ photo }}" width="900" height="675" loading="lazy" decoding="async" alt="{{ slide.alt | default: project.title | escape }}">
+              {% if slide.caption and slide.caption != '' %}<figcaption>{{ slide.caption | escape }}</figcaption>{% endif %}
+            </figure>
+            {% endif %}
+          {% endfor %}
+        {% endcapture %}
+        {% assign gallery_body = galleries | strip %}
+        {% if gallery_body != '' %}
+        <details class="case-gallery">
+          <summary class="outline-link"><span class="closed-label">查看项目图片</span><span class="open-label">收起项目图片</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="case-gallery-grid">{{ gallery_body }}</div>
+        </details>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>

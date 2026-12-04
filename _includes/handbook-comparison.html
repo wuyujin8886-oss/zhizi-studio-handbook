@@ -1,0 +1,19 @@
+<section class="feature-chapter compare-chapter" id="cooperation" aria-labelledby="cooperation-title" data-stop>
+  {% include handbook-section-heading.html id="cooperation" title="三种合作方式" english="Ways to work" intro="先看设计、施工、软装与定制分别由谁做，再点进适合的方式了解签约和费用。" %}
+  <div class="compare-list">
+    {% for slug in include.chapters %}
+      {% assign service = include.handbook[slug] %}
+      <article class="mode-overview">
+        <div class="mode-overview-header">
+          <h3>{{ service.title | escape }}</h3>
+          <a href="#{{ slug }}" aria-label="查看{{ service.title | escape }}详情">查看详情 <span aria-hidden="true">↘</span></a>
+        </div>
+        <dl class="mode-scope">
+          <div><dt>空间设计</dt><dd>{{ service.design_scope | escape | newline_to_br }}</dd></div>
+          <div><dt>现场施工</dt><dd>{{ service.build_scope | escape | newline_to_br }}</dd></div>
+          <div><dt>软装与定制</dt><dd>{{ service.furnishing_scope | escape | newline_to_br }}</dd></div>
+        </dl>
+      </article>
+    {% endfor %}
+  </div>
+</section>

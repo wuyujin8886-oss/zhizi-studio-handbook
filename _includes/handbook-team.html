@@ -1,0 +1,38 @@
+{% assign team = include.team %}
+<section class="feature-chapter team-chapter" id="team" aria-labelledby="team-title" data-stop>
+  {% include handbook-section-heading.html id="team" title=team.title english="The studio" intro=team.intro %}
+  {% capture group_photo %}{% include media-path.html value=team.photo %}{% endcapture %}
+  {% if group_photo != '' %}
+  <figure class="team-photo">
+    <img src="{{ group_photo }}" width="1280" height="800" loading="lazy" decoding="async" alt="{{ team.photo_alt | default: '质子引力团队合照' | escape }}">
+    {% if team.photo_caption and team.photo_caption != '' %}<figcaption>{{ team.photo_caption | escape }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  {% if team.roles.size > 0 %}
+  <dl class="team-roles">
+    {% for role in team.roles %}
+    <div>
+      <dt>{{ role.name | escape }}</dt>
+      <dd>{{ role.description | escape | newline_to_br }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+  {% if team.members.size > 0 %}
+  <div class="member-roster" aria-label="团队成员">
+    {% for member in team.members %}
+      {% capture portrait %}{% include media-path.html value=member.photo %}{% endcapture %}
+      <article class="member">
+        {% if portrait != '' %}
+        <img src="{{ portrait }}" width="480" height="600" loading="lazy" decoding="async" alt="{{ member.photo_alt | default: member.name | escape }}">
+        {% endif %}
+        <div class="member-copy">
+          <h3>{{ member.name | escape }}</h3>
+          <p class="member-role">{{ member.role | escape }}</p>
+          {% if member.bio and member.bio != '' %}<p>{{ member.bio | escape | newline_to_br }}</p>{% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>

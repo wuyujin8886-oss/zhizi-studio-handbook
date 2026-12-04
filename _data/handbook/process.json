@@ -1,0 +1,48 @@
+{
+  "title": "从初谈到落地",
+  "intro": "先确认项目和委托范围，再逐步明确方案、图纸和施工安排。每个阶段的交付与付款条件，以项目约定为准。",
+  "stages": [
+    {
+      "name": "初谈与开始合作",
+      "description": "带上户型图，聊清想解决的问题和计划委托的范围，再确认首次付款的金额和时间。",
+      "duration": "",
+      "deliverable": "",
+      "payment": ""
+    },
+    {
+      "name": "平面方案",
+      "description": "围绕功能、动线、家具摆放和收纳，确认平面布局。",
+      "duration": "",
+      "deliverable": "",
+      "payment": ""
+    },
+    {
+      "name": "SU 三维模型",
+      "description": "把平面关系带到三维里，核对空间尺度、体量和主要做法。",
+      "duration": "",
+      "deliverable": "",
+      "payment": ""
+    },
+    {
+      "name": "3D 效果图",
+      "description": "结合材质、灯光和家具，沟通主要空间最后想达到的效果。",
+      "duration": "",
+      "deliverable": "",
+      "payment": ""
+    },
+    {
+      "name": "施工图与交底",
+      "description": "把需要落地的设计信息落实到图纸和现场对接事项。",
+      "duration": "",
+      "deliverable": "",
+      "payment": ""
+    },
+    {
+      "name": "现场施工与验收",
+      "description": "合作包含施工时，按合同约定的节点交付、核对，再支付对应款项。",
+      "duration": "",
+      "deliverable": "",
+      "payment": ""
+    }
+  ]
+}

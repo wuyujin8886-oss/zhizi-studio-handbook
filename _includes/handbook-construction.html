@@ -1,0 +1,27 @@
+{% assign work = include.construction %}
+<section class="feature-chapter build-chapter" id="construction" aria-labelledby="construction-title" data-stop>
+  {% include handbook-section-heading.html id="construction" title=work.title english="On site" intro=work.intro %}
+  <div class="build-terms">
+    <article><h3>{{ work.custom_title | escape }}</h3><p>{{ work.custom_text | escape | newline_to_br }}</p></article>
+    <article><h3>{{ work.payment_title | escape }}</h3><p>{{ work.payment_text | escape | newline_to_br }}</p></article>
+  </div>
+  {% if work.scope and work.scope != '' %}
+  <div class="build-scope"><h3>施工范围</h3><p>{{ work.scope | escape | newline_to_br }}</p></div>
+  {% endif %}
+  {% if work.milestones.size > 0 %}
+  <ol class="project-milestones" role="list">
+    {% for node in work.milestones %}
+    <li>
+      <span class="milestone-index" aria-hidden="true">{{ forloop.index }}</span>
+      <div>
+        <h3>{{ node.name | escape }}</h3>
+        <p>{{ node.description | escape | newline_to_br }}</p>
+        {% if node.payment and node.payment != '' %}
+        <p class="milestone-payment">{{ node.payment | escape | newline_to_br }}</p>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</section>

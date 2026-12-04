@@ -58,6 +58,200 @@ content:
     required: true
     options:
       maxlength: 100
+- name: team
+  label: 团队介绍
+  type: file
+  path: _data/handbook/team.json
+  operations: false
+  fields:
+  - name: title
+    label: 栏目标题
+    type: string
+    required: true
+    options:
+      maxlength: 18
+  - name: intro
+    label: 开场说明
+    type: text
+    required: true
+  - name: photo
+    label: 团队合照
+    type: image
+    description: 可选。建议使用经同意公开的团队照片。
+  - name: photo_alt
+    label: 合照说明
+    type: string
+    options:
+      maxlength: 80
+  - name: photo_caption
+    label: 合照图注
+    type: string
+    options:
+      maxlength: 60
+  - name: roles
+    label: 团队分工
+    type: object
+    list: true
+    description: 按工作室实际分工填写。
+    fields:
+    - name: name
+      label: 分工名称
+      type: string
+      required: true
+      options:
+        maxlength: 18
+    - name: description
+      label: 工作内容
+      type: text
+      required: true
+  - name: members
+    label: 成员
+    type: object
+    list: true
+    description: 可以添加、排序或删除成员。
+    fields:
+    - name: name
+      label: 姓名或对客称呼
+      type: string
+      required: true
+      options:
+        maxlength: 16
+    - name: role
+      label: 岗位
+      type: string
+      required: true
+      options:
+        maxlength: 24
+    - name: bio
+      label: 个人介绍
+      type: text
+    - name: photo
+      label: 公开头像
+      type: image
+    - name: photo_alt
+      label: 头像描述
+      type: string
+      options:
+        maxlength: 70
+- name: process
+  label: 合作流程
+  type: file
+  path: _data/handbook/process.json
+  operations: false
+  fields:
+  - name: title
+    label: 栏目标题
+    type: string
+    required: true
+    options:
+      maxlength: 18
+  - name: intro
+    label: 开场说明
+    type: text
+    required: true
+  - name: stages
+    label: 流程阶段
+    type: object
+    list: true
+    description: 按客户阅读顺序排列。周期、交付和费用为空时略过。
+    fields:
+    - name: name
+      label: 阶段名称
+      type: string
+      required: true
+      options:
+        maxlength: 24
+    - name: description
+      label: 这一阶段做什么
+      type: text
+      required: true
+    - name: duration
+      label: 周期
+      type: string
+      options:
+        maxlength: 32
+      description: 可填工作日或自然日，并写清起算条件。
+    - name: deliverable
+      label: 阶段交付物
+      type: text
+      description: 按实际约定填写文件、图纸或确认结果。
+    - name: payment
+      label: 定金、首付款或节点款说明
+      type: text
+      description: 只填写确认可公开的金额或计价口径、收款对象和付款条件。
+- name: cases
+  label: 项目案例
+  type: file
+  path: _data/handbook/cases.json
+  operations: false
+  fields:
+  - name: title
+    label: 栏目标题
+    type: string
+    required: true
+    options:
+      maxlength: 18
+  - name: intro
+    label: 开场说明
+    type: text
+    required: true
+  - name: items
+    label: 案例
+    type: object
+    list: true
+    description: 可添加多个独立案例。至少有一个展示案例时，画册才出现案例栏目。
+    fields:
+    - name: title
+      label: 案例名称
+      type: string
+      required: true
+      options:
+        maxlength: 42
+    - name: visible
+      label: 显示在画册中
+      type: boolean
+      description: 确认资料可公开并已核对后打开。
+    - name: meta
+      label: 项目类型、面积等
+      type: string
+      options:
+        maxlength: 76
+    - name: summary
+      label: 案例摘要
+      type: text
+    - name: image
+      label: 封面图
+      type: image
+    - name: alt
+      label: 封面图描述
+      type: string
+      options:
+        maxlength: 90
+    - name: caption
+      label: 封面图注
+      type: string
+      options:
+        maxlength: 70
+    - name: gallery
+      label: 更多图片
+      type: object
+      list: true
+      description: 同一案例可添加实景、方案图或其他已获准公开的交付图。
+      fields:
+      - name: image
+        label: 图片
+        type: image
+        required: true
+      - name: alt
+        label: 图片描述
+        type: string
+        options:
+          maxlength: 90
+      - name: caption
+        label: 图注
+        type: string
+        options:
+          maxlength: 70
 - name: design
   label: 纯设计
   type: file
@@ -128,6 +322,18 @@ content:
     type: text
     required: false
     description: 可用一件具体事务解释服务和费用边界。
+  - name: design_scope
+    label: 对比栏 · 设计范围
+    type: text
+    required: true
+  - name: build_scope
+    label: 对比栏 · 施工范围
+    type: text
+    required: true
+  - name: furnishing_scope
+    label: 对比栏 · 软装和定制
+    type: text
+    required: true
 - name: design-build
   label: 设计＋施工
   type: file
@@ -198,6 +404,18 @@ content:
     type: text
     required: false
     description: 可用一件具体事务解释服务和费用边界。
+  - name: design_scope
+    label: 对比栏 · 设计范围
+    type: text
+    required: true
+  - name: build_scope
+    label: 对比栏 · 施工范围
+    type: text
+    required: true
+  - name: furnishing_scope
+    label: 对比栏 · 软装和定制
+    type: text
+    required: true
 - name: full-service
   label: 全案
   type: file
@@ -268,6 +486,77 @@ content:
     type: text
     required: false
     description: 可用一件具体事务解释服务和费用边界。
+  - name: design_scope
+    label: 对比栏 · 设计范围
+    type: text
+    required: true
+  - name: build_scope
+    label: 对比栏 · 施工范围
+    type: text
+    required: true
+  - name: furnishing_scope
+    label: 对比栏 · 软装和定制
+    type: text
+    required: true
+- name: construction
+  label: 施工与定制
+  type: file
+  path: _data/handbook/construction.json
+  operations: false
+  fields:
+  - name: title
+    label: 栏目标题
+    type: string
+    required: true
+    options:
+      maxlength: 18
+  - name: intro
+    label: 开场说明
+    type: text
+    required: true
+  - name: custom_title
+    label: 定制标题
+    type: string
+    required: true
+    options:
+      maxlength: 24
+  - name: custom_text
+    label: 定制分工与收款
+    type: text
+    required: true
+  - name: payment_title
+    label: 施工付款标题
+    type: string
+    required: true
+    options:
+      maxlength: 24
+  - name: payment_text
+    label: 施工交付与付款说明
+    type: text
+    required: true
+  - name: scope
+    label: 承接的施工项目
+    type: text
+    description: 按真实施工报价补充可承接的项目。
+  - name: milestones
+    label: 施工节点
+    type: object
+    list: true
+    description: 按实际工程节点填写交付和付款条件。
+    fields:
+    - name: name
+      label: 节点名称
+      type: string
+      required: true
+      options:
+        maxlength: 23
+    - name: description
+      label: 交付或核对什么
+      type: text
+      required: true
+    - name: payment
+      label: 对应款项或条件
+      type: text
 - name: contact
   label: 继续沟通
   type: file
