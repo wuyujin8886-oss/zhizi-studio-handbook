@@ -1,0 +1,336 @@
+media:
+- name: photos
+  label: 画册图片
+  input: media
+  output: /media
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  rename: random
+content:
+- name: cover
+  label: 封面
+  type: file
+  path: _data/handbook/cover.json
+  operations: false
+  fields:
+  - name: title
+    label: 手册名称
+    type: string
+    required: true
+    options:
+      maxlength: 14
+  - name: subtitle
+    label: 工作室简介短句
+    type: string
+    required: true
+    options:
+      maxlength: 30
+  - name: image
+    label: 封面图
+    type: image
+    required: true
+    description: 建议选 4∶5 竖图，上缘留浅色空间给蓝色刊头。
+  - name: alt
+    label: 封面图描述
+    type: string
+    required: true
+    options:
+      maxlength: 90
+  - name: caption
+    label: 封面图注
+    type: string
+    required: true
+    options:
+      maxlength: 48
+    description: 生成图保留 AI 示意标注。
+  - name: description
+    label: 网页摘要
+    type: string
+    required: true
+    options:
+      maxlength: 140
+  - name: share_description
+    label: 分享摘要
+    type: string
+    required: true
+    options:
+      maxlength: 100
+- name: design
+  label: 纯设计
+  type: file
+  path: _data/handbook/design.json
+  operations: false
+  fields:
+  - name: title
+    label: 服务名称
+    type: string
+    required: true
+    options:
+      maxlength: 12
+    description: 也用于目录、页眉和前后章节入口。
+  - name: english
+    label: 手写英文副题
+    type: string
+    required: false
+    options:
+      maxlength: 24
+    description: 留空可隐藏这一行。
+  - name: menu_summary
+    label: 目录简述
+    type: string
+    required: true
+    options:
+      maxlength: 26
+    description: 写一句客户能快速区分这项服务的话。
+  - name: lead
+    label: 服务导语
+    type: string
+    required: true
+    options:
+      maxlength: 52
+    description: 写清工作室和业主分别负责什么。
+  - name: description
+    label: 服务说明
+    type: text
+    required: true
+  - name: image
+    label: 章节配图
+    type: image
+    required: true
+    description: 选择已有图片，或上传 JPG、PNG、WebP。照片会按画册版式裁成横幅。
+  - name: alt
+    label: 图片描述
+    type: string
+    required: true
+    options:
+      maxlength: 90
+    description: 描述照片里实际看到的内容。
+  - name: caption
+    label: 图注
+    type: string
+    required: true
+    options:
+      maxlength: 48
+    description: 说明对象和素材性质。生成图保留 AI 示意标注。
+  - name: contract
+    label: 签约与收款
+    type: text
+    required: true
+  - name: fees
+    label: 费用说明
+    type: text
+    required: true
+  - name: example
+    label: 举例说明
+    type: text
+    required: false
+    description: 可用一件具体事务解释服务和费用边界。
+- name: design-build
+  label: 设计＋施工
+  type: file
+  path: _data/handbook/design-build.json
+  operations: false
+  fields:
+  - name: title
+    label: 服务名称
+    type: string
+    required: true
+    options:
+      maxlength: 12
+    description: 也用于目录、页眉和前后章节入口。
+  - name: english
+    label: 手写英文副题
+    type: string
+    required: false
+    options:
+      maxlength: 24
+    description: 留空可隐藏这一行。
+  - name: menu_summary
+    label: 目录简述
+    type: string
+    required: true
+    options:
+      maxlength: 26
+    description: 写一句客户能快速区分这项服务的话。
+  - name: lead
+    label: 服务导语
+    type: string
+    required: true
+    options:
+      maxlength: 52
+    description: 写清工作室和业主分别负责什么。
+  - name: description
+    label: 服务说明
+    type: text
+    required: true
+  - name: image
+    label: 章节配图
+    type: image
+    required: true
+    description: 选择已有图片，或上传 JPG、PNG、WebP。照片会按画册版式裁成横幅。
+  - name: alt
+    label: 图片描述
+    type: string
+    required: true
+    options:
+      maxlength: 90
+    description: 描述照片里实际看到的内容。
+  - name: caption
+    label: 图注
+    type: string
+    required: true
+    options:
+      maxlength: 48
+    description: 说明对象和素材性质。生成图保留 AI 示意标注。
+  - name: contract
+    label: 签约与收款
+    type: text
+    required: true
+  - name: fees
+    label: 费用说明
+    type: text
+    required: true
+  - name: example
+    label: 举例说明
+    type: text
+    required: false
+    description: 可用一件具体事务解释服务和费用边界。
+- name: full-service
+  label: 全案
+  type: file
+  path: _data/handbook/full-service.json
+  operations: false
+  fields:
+  - name: title
+    label: 服务名称
+    type: string
+    required: true
+    options:
+      maxlength: 12
+    description: 也用于目录、页眉和前后章节入口。
+  - name: english
+    label: 手写英文副题
+    type: string
+    required: false
+    options:
+      maxlength: 24
+    description: 留空可隐藏这一行。
+  - name: menu_summary
+    label: 目录简述
+    type: string
+    required: true
+    options:
+      maxlength: 26
+    description: 写一句客户能快速区分这项服务的话。
+  - name: lead
+    label: 服务导语
+    type: string
+    required: true
+    options:
+      maxlength: 52
+    description: 写清工作室和业主分别负责什么。
+  - name: description
+    label: 服务说明
+    type: text
+    required: true
+  - name: image
+    label: 章节配图
+    type: image
+    required: true
+    description: 选择已有图片，或上传 JPG、PNG、WebP。照片会按画册版式裁成横幅。
+  - name: alt
+    label: 图片描述
+    type: string
+    required: true
+    options:
+      maxlength: 90
+    description: 描述照片里实际看到的内容。
+  - name: caption
+    label: 图注
+    type: string
+    required: true
+    options:
+      maxlength: 48
+    description: 说明对象和素材性质。生成图保留 AI 示意标注。
+  - name: contract
+    label: 签约与收款
+    type: text
+    required: true
+  - name: fees
+    label: 费用说明
+    type: text
+    required: true
+  - name: example
+    label: 举例说明
+    type: text
+    required: false
+    description: 可用一件具体事务解释服务和费用边界。
+- name: contact
+  label: 继续沟通
+  type: file
+  path: _data/handbook/contact.json
+  operations: false
+  fields:
+  - name: title
+    label: 页尾标题
+    type: string
+    required: true
+    options:
+      maxlength: 18
+  - name: menu_title
+    label: 目录入口文字
+    type: string
+    required: true
+    options:
+      maxlength: 12
+  - name: english
+    label: 手写英文副题
+    type: string
+    required: false
+    options:
+      maxlength: 24
+    description: 留空可隐藏这一行。
+  - name: message
+    label: 沟通说明
+    type: text
+    required: true
+  - name: forward
+    label: 转发读者提示
+    type: text
+    required: false
+  - name: left_image
+    label: 左侧配图
+    type: image
+    required: true
+    description: 画册按蓝印色调展示。
+  - name: left_alt
+    label: 左侧图片描述
+    type: string
+    required: true
+    options:
+      maxlength: 90
+  - name: right_image
+    label: 右侧配图
+    type: image
+    required: true
+    description: 画册按蓝印色调展示。
+  - name: right_alt
+    label: 右侧图片描述
+    type: string
+    required: true
+    options:
+      maxlength: 90
+  - name: caption
+    label: 双图共同图注
+    type: string
+    required: true
+    options:
+      maxlength: 48
+    description: 生成图保留 AI 示意标注。
+settings:
+  commit:
+    identity: user
+  config: false

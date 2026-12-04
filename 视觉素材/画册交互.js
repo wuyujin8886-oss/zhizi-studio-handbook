@@ -8,6 +8,7 @@
   const sections = [...document.querySelectorAll('[data-stop]')];
   const stops = new Map(menuLinks.map(link => [link.hash, document.getElementById(link.hash.slice(1))]));
   const runningTitle = document.querySelector('.running-title');
+  const homeTitle = runningTitle.textContent;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const singleColumn = matchMedia('(max-width: 960px)');
   const style = getComputedStyle(root);
@@ -27,7 +28,7 @@
   function mark(hash) {
     if (currentHash === hash) return;
     currentHash = hash;
-    runningTitle.textContent = stops.get(hash)?.querySelector('h2')?.textContent || '合作手册';
+    runningTitle.textContent = stops.get(hash)?.querySelector('h2')?.textContent || homeTitle;
     for (const link of menuLinks) {
       if (link.hash === hash) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

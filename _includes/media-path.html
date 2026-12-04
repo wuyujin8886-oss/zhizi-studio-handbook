@@ -1,0 +1,8 @@
+{%- assign photo = include.value | default: '' | strip -%}
+{%- assign folder = photo | slice: 0, 7 -%}
+{%- assign uploaded = site.static_files | where: 'path', photo | first -%}
+{%- if folder == '/media/' and uploaded -%}
+  {{- photo | relative_url | escape -}}
+{%- elsif include.fallback -%}
+  {{- include.fallback | relative_url | escape -}}
+{%- endif -%}

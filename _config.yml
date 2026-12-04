@@ -1,0 +1,5 @@
+url: https://wuyujin8886-oss.github.io
+baseurl: /zhizi-studio-handbook
+encoding: utf-8
+exclude:
+  - .pages.yml

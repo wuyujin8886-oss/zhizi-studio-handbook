@@ -1,3 +1,10 @@
+---
+---
+{%- assign handbook = site.data.handbook -%}
+{%- assign cover = handbook.cover -%}
+{%- assign contact = handbook.contact -%}
+{%- assign chapters = "design,design-build,full-service" | split: "," -%}
+{%- assign backup_photos = "/视觉素材/设计模型.webp,/视觉素材/现场构造.webp,/视觉素材/软装一角.webp" | split: "," -%}
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -5,16 +12,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f7f3e9">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="长沙室内设计工作室质子引力的合作手册。了解纯设计、设计＋施工和全案的服务范围、签约与费用说明。">
+  <meta name="description" content="{{ cover.description | escape }}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="质子引力 · 合作手册">
-  <meta property="og:description" content="纯设计、设计＋施工、全案，三种合作方式的服务范围与分工。">
-  <title>合作手册 · 质子引力</title>
+  <meta property="og:title" content="质子引力 · {{ cover.title | escape }}">
+  <meta property="og:description" content="{{ cover.share_description | escape }}">
+  <title>{{ cover.title | escape }} · 质子引力</title>
   <link rel="canonical" href="https://wuyujin8886-oss.github.io/zhizi-studio-handbook/">
   <link rel="stylesheet" href="视觉素材/合作手册.css?v=motion-2">
   <script defer src="视觉素材/vendor/gsap-3.13.0/gsap.min.js"></script>
   <script defer src="视觉素材/vendor/gsap-3.13.0/ScrollTrigger.min.js"></script>
-  <script defer src="视觉素材/画册交互.js?v=2"></script>
+  <script defer src="视觉素材/画册交互.js?v=3"></script>
 </head>
 <body>
   <svg class="print-inks" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -29,15 +36,16 @@
   </svg>
   <div id="overview" class="cover-anchor"></div>
   <header class="book-nav" aria-label="手册导航">
-    <span class="running-title" aria-hidden="true">合作手册</span>
+    <span class="running-title" aria-hidden="true">{{ cover.title | escape }}</span>
     <details class="contents" id="contents">
       <summary aria-controls="handbook-menu"><span class="menu-lines" aria-hidden="true"></span><span class="closed-label">目录</span><span class="open-label">收起目录</span></summary>
       <nav id="handbook-menu" aria-label="画册目录">
         <a href="#overview">封面</a>
-        <a href="#design" class="contents-service"><span>纯设计</span><small>您另行安排施工</small></a>
-        <a href="#design-build" class="contents-service"><span>设计＋施工</span><small>设计和施工一起委托</small></a>
-        <a href="#full-service" class="contents-service"><span>全案</span><small>软装、定制也交给我们</small></a>
-        <a href="#contact">继续沟通</a>
+        {% for slug in chapters %}
+        {% assign service = handbook[slug] %}
+        <a href="#{{ slug }}" class="contents-service"><span>{{ service.title | escape }}</span><small>{{ service.menu_summary | escape }}</small></a>
+        {% endfor %}
+        <a href="#contact">{{ contact.menu_title | escape }}</a>
       </nav>
     </details>
     <span class="reading-progress" aria-hidden="true"></span>
@@ -48,53 +56,76 @@
         <div class="cover-lettering">
           <div class="imprint">
             <h1 id="studio-name">质子引力</h1>
-            <span>合作手册</span>
+            <span>{{ cover.title | escape }}</span>
           </div>
           <div class="masthead" aria-hidden="true" lang="zh-Latn"><span>ZHIZI YINLI</span></div>
         </div>
         <figure class="cover-print">
-          <div class="cover-frame"><img src="视觉素材/旋梯封面.webp" width="1080" height="1350" fetchpriority="high" alt="黑白旋梯空间示意，细钢扶手沿着曲面墙转入楼上"></div>
-          <figcaption>旋梯空间 · AI 示意</figcaption>
+          <div class="cover-frame"><img src="{% include media-path.html value=cover.image fallback='/视觉素材/旋梯封面.webp' %}" width="1080" height="1350" fetchpriority="high" alt="{{ cover.alt | escape }}"></div>
+          <figcaption>{{ cover.caption | escape }}</figcaption>
         </figure>
         <div class="signature">
           <span class="hand" lang="en" aria-hidden="true">Changsha Studio</span>
-          <p>长沙室内设计工作室</p>
+          <p>{{ cover.subtitle | escape }}</p>
         </div>
         <a class="read outline-link" href="#design">翻阅合作方式<span class="link-arrow" aria-hidden="true">↘</span></a>
       </div>
     </header>
     <div class="reader-leaf">
       <div class="chapters">
-        <section class="chapter chapter-design" id="design" aria-labelledby="design-title" data-stop>
-          <nav class="chapter-nav" aria-label="纯设计前后章节">
-            <a class="previous" href="#overview"><span aria-hidden="true">←</span> 封面</a>
-            <span class="folio" aria-label="第 1 章，共 3 章">1</span>
-            <a class="next" href="#design-build">设计＋施工 <span aria-hidden="true">→</span></a>
+        {% for slug in chapters %}
+        {% assign service = handbook[slug] %}
+        {% if forloop.first %}
+          {% assign previous_id = 'overview' %}
+          {% assign previous_label = '封面' %}
+        {% else %}
+          {% assign previous_index = forloop.index0 | minus: 1 %}
+          {% assign previous_id = chapters[previous_index] %}
+          {% assign previous_label = handbook[previous_id].title %}
+        {% endif %}
+        {% if forloop.last %}
+          {% assign next_id = 'contact' %}
+          {% assign next_label = contact.menu_title %}
+        {% else %}
+          {% assign next_index = forloop.index %}
+          {% assign next_id = chapters[next_index] %}
+          {% assign next_label = handbook[next_id].title %}
+        {% endif %}
+        <section class="chapter chapter-{{ slug }}" id="{{ slug }}" aria-labelledby="{{ slug }}-title" data-stop>
+          <nav class="chapter-nav" aria-label="{{ service.title | escape }}前后章节">
+            <a class="previous" href="#{{ previous_id }}"><span aria-hidden="true">←</span> {{ previous_label | escape }}</a>
+            <span class="folio" aria-label="第 {{ forloop.index }} 章，共 {{ chapters.size }} 章">{{ forloop.index }}</span>
+            <a class="next" href="#{{ next_id }}">{{ next_label | escape }} <span aria-hidden="true">→</span></a>
           </nav>
           <div class="copy">
             <header class="chapter-title">
-              <h2 id="design-title">纯设计</h2>
-              <span class="hand" aria-hidden="true" lang="en">Design</span>
+              <h2 id="{{ slug }}-title">{{ service.title | escape | replace: '＋', '<span class="join">＋</span>' }}</h2>
+              {% if service.english and service.english != '' %}
+              <span class="hand" aria-hidden="true" lang="en">{{ service.english | escape }}</span>
+              {% endif %}
             </header>
             <div class="chapter-text">
-              <p class="lead">施工您来安排，空间设计交给我们。</p>
-              <p class="description">从日常怎么住聊起，再一起梳理户型、动线，以及施工队开工前需要的图纸。</p>
+              <p class="lead">{{ service.lead | escape }}</p>
+              <p class="description">{{ service.description | escape | newline_to_br }}</p>
             </div>
           </div>
           <figure class="plate">
-            <div class="plate-frame"><img src="视觉素材/设计模型.webp" width="1024" height="1536" fetchpriority="low" decoding="async" alt="从木桌上方看庭院住宅模型里的空间和动线"></div>
-            <figcaption>设计模型 · AI 示意</figcaption>
+            {% assign backup_photo = backup_photos[forloop.index0] %}
+            <div class="plate-frame"><img src="{% include media-path.html value=service.image fallback=backup_photo %}" width="1024" height="1536" fetchpriority="low" decoding="async" alt="{{ service.alt | escape }}"></div>
+            <figcaption>{{ service.caption | escape }}</figcaption>
           </figure>
           <details class="service-details">
-            <summary aria-controls="fees-design">
+            <summary aria-controls="fees-{{ slug }}">
               <span class="closed-label">查看分工与费用</span><span class="open-label">收起分工与费用</span>
               <span class="toggle-icon" aria-hidden="true"></span>
             </summary>
-            <div class="details-panel" id="fees-design">
+            <div class="details-panel" id="fees-{{ slug }}">
               <div class="details-inner">
-                <h3>签约与收款</h3><p>您与质子引力签设计合同，设计款统一付给工作室。</p>
-                <h3>费用说明</h3><p>设计费对应哪些空间和成果，可以逐项核对。若由您的施工队进场，再确认交底和到场配合怎样安排。</p>
-                <p class="example">已有施工队？可以把户型图和开工前需要的图纸发来，我们一起核对这次的委托范围。</p>
+                <h3>签约与收款</h3><p>{{ service.contract | escape | newline_to_br }}</p>
+                <h3>费用说明</h3><p>{{ service.fees | escape | newline_to_br }}</p>
+                {% if service.example and service.example != '' %}
+                <p class="example">{{ service.example | escape | newline_to_br }}</p>
+                {% endif %}
               </div>
               <div class="share-chapter" hidden>
                 <button type="button" class="copy-link">复制本章链接</button>
@@ -104,99 +135,26 @@
             </div>
           </details>
         </section>
-        <section class="chapter chapter-design-build" id="design-build" aria-labelledby="design-build-title" data-stop>
-          <nav class="chapter-nav" aria-label="设计＋施工前后章节">
-            <a class="previous" href="#design"><span aria-hidden="true">←</span> 纯设计</a>
-            <span class="folio" aria-label="第 2 章，共 3 章">2</span>
-            <a class="next" href="#full-service">全案 <span aria-hidden="true">→</span></a>
-          </nav>
-          <div class="copy">
-            <header class="chapter-title">
-              <h2 id="design-build-title">设计<span class="join">＋</span>施工</h2>
-              <span class="hand" aria-hidden="true" lang="en">Design &amp; Build</span>
-            </header>
-            <div class="chapter-text">
-              <p class="lead">从空间设计到现场施工，一起委托。</p>
-              <p class="description">先聊想改的空间，再核对工程范围。哪些材料已经买好、哪些想自己选，也可以一起说清。</p>
-            </div>
-          </div>
-          <figure class="plate">
-            <div class="plate-frame"><img src="视觉素材/现场构造.webp" width="1024" height="1536" fetchpriority="low" decoding="async" alt="侧光下的现场木构和矿物墙面"></div>
-            <figcaption>现场构造 · AI 示意</figcaption>
-          </figure>
-          <details class="service-details">
-            <summary aria-controls="fees-design-build">
-              <span class="closed-label">查看分工与费用</span><span class="open-label">收起分工与费用</span>
-              <span class="toggle-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="details-panel" id="fees-design-build">
-              <div class="details-inner">
-                <h3>签约与收款</h3><p>设计及施工合同都与质子引力签，合作款统一付给工作室。</p>
-                <h3>费用说明</h3><p>设计部分对照交付成果，施工部分对照工程报价。每项工程再看人工、材料的范围，以及对应的验收和付款条件。</p>
-                <p class="example">地板已经买好了？可以接着确认谁安排安装、安装费是否已列入施工报价。</p>
-              </div>
-              <div class="share-chapter" hidden>
-                <button type="button" class="copy-link">复制本章链接</button>
-                <span class="copy-status" role="status" aria-live="polite"></span>
-                <input class="manual-link" aria-label="本章链接" type="text" readonly hidden>
-              </div>
-            </div>
-          </details>
-        </section>
-        <section class="chapter chapter-full-service" id="full-service" aria-labelledby="full-service-title" data-stop>
-          <nav class="chapter-nav" aria-label="全案前后章节">
-            <a class="previous" href="#design-build"><span aria-hidden="true">←</span> 设计＋施工</a>
-            <span class="folio" aria-label="第 3 章，共 3 章">3</span>
-            <a class="next" href="#contact">继续沟通 <span aria-hidden="true">→</span></a>
-          </nav>
-          <div class="copy">
-            <header class="chapter-title">
-              <h2 id="full-service-title">全案</h2>
-              <span class="hand" aria-hidden="true" lang="en">Full Service</span>
-            </header>
-            <div class="chapter-text">
-              <p class="lead">设计、施工、软装和定制，都可委托我们。</p>
-              <p class="description">从柜子、窗帘到家具，先选您想交给我们做的几件事，再逐项确认分工和报价。</p>
-            </div>
-          </div>
-          <figure class="plate">
-            <div class="plate-frame"><img src="视觉素材/软装一角.webp" width="1024" height="1536" fetchpriority="low" decoding="async" alt="阅读角里的单椅、纸灯和窗帘"></div>
-            <figcaption>软装一角 · AI 示意</figcaption>
-          </figure>
-          <details class="service-details">
-            <summary aria-controls="fees-full-service">
-              <span class="closed-label">查看分工与费用</span><span class="open-label">收起分工与费用</span>
-              <span class="toggle-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="details-panel" id="fees-full-service">
-              <div class="details-inner">
-                <h3>签约与收款</h3><p>设计及施工合同都与质子引力签，合作款统一付给工作室。</p>
-                <h3>费用说明</h3><p>商品、安装和相关服务是否已含在报价内，需要逐项核对。具体分工和费用按本项目的约定确认。</p>
-                <p class="example">以定制柜为例，先确认谁复尺、谁下单、谁跟进安装，再核对报价里是否包含柜体和安装费。</p>
-              </div>
-              <div class="share-chapter" hidden>
-                <button type="button" class="copy-link">复制本章链接</button>
-                <span class="copy-status" role="status" aria-live="polite"></span>
-                <input class="manual-link" aria-label="本章链接" type="text" readonly hidden>
-              </div>
-            </div>
-          </details>
-        </section>
+        {% endfor %}
       </div>
       <footer id="contact" class="contact" data-stop aria-labelledby="contact-title">
         <div class="contact-heading">
-          <h2 id="contact-title">接下来怎么聊？</h2>
-          <span class="hand" lang="en" aria-hidden="true">In touch</span>
+          <h2 id="contact-title">{{ contact.title | escape }}</h2>
+          {% if contact.english and contact.english != '' %}
+          <span class="hand" lang="en" aria-hidden="true">{{ contact.english | escape }}</span>
+          {% endif %}
         </div>
         <figure class="contact-prints">
           <div>
-            <img src="视觉素材/光庭封面.webp" width="1536" height="1024" fetchpriority="low" decoding="sync" style="filter: url(#blue-print)" alt="庭院和室内座椅">
-            <img src="视觉素材/材质静物.webp" width="1536" height="1024" fetchpriority="low" decoding="sync" style="filter: url(#blue-print)" alt="洞石、木与亚麻的质感细节">
+            <img src="{% include media-path.html value=contact.left_image fallback='/视觉素材/光庭封面.webp' %}" width="1536" height="1024" fetchpriority="low" decoding="sync" style="filter: url(#blue-print)" alt="{{ contact.left_alt | escape }}">
+            <img src="{% include media-path.html value=contact.right_image fallback='/视觉素材/材质静物.webp' %}" width="1536" height="1024" fetchpriority="low" decoding="sync" style="filter: url(#blue-print)" alt="{{ contact.right_alt | escape }}">
           </div>
-          <figcaption>空间与材质 · AI 示意</figcaption>
+          <figcaption>{{ contact.caption | escape }}</figcaption>
         </figure>
-        <p>回到微信，告诉我们您已经定下了什么，最希望我们接手什么。手边有户型图，也可以一起发来。</p>
-        <p class="forward">如果是家人转来的，可以请对方把工作室的微信名片一并发给您。</p>
+        <p>{{ contact.message | escape | newline_to_br }}</p>
+        {% if contact.forward and contact.forward != '' %}
+        <p class="forward">{{ contact.forward | escape | newline_to_br }}</p>
+        {% endif %}
         <a href="#overview" class="home outline-link">回到封面<span class="link-arrow" aria-hidden="true">↑</span></a>
       </footer>
     </div>
